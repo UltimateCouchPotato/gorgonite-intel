@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Debrief</title>
+<style>
+  body {
+    background-color: #2F353B; /* Dark Background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    padding: 20px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    border-top: 6px solid #FF5252; /* Tactical Red */
+    border-bottom: 6px solid #FF5252;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  
+  h3 {
+    margin-top: 0;
+    color: #FF5252;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  label {
+    display: block;
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #ccc;
+    text-transform: uppercase;
+  }
+
+  select {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background-color: #1a1d21;
+    border: 1px solid #555;
+    color: white;
+    border-radius: 5px;
+    font-size: 16px;
+    appearance: none; /* Removes default arrow */
+  }
+
+  /* CUSTOM TOGGLE BUTTONS */
+  .switch-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .toggle-option {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #555;
+    background: #1a1d21;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 5px;
+    transition: 0.2s;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  /* Hidden Radio Buttons (The Real Data) */
+  input[type="radio"] {
+    display: none;
+  }
+
+  /* Style when checked */
+  input[type="radio"]:checked + .toggle-option {
+    background-color: #FF5252;
+    color: white;
+    border-color: #FF5252;
+    box-shadow: 0 0 15px rgba(255, 82, 82, 0.4);
+  }
+
+  .submit-btn {
+    background-color: #800000;
+    color: white;
+    border: none;
+    padding: 20px;
+    width: 100%;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-top: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .submit-btn:hover {
+    background-color: #FF5252;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h3>Mission Debrief</h3>
+    
+    <form action="https://formspree.io/f/xqedeqrj" method="POST">
+      
+      <label>1. What is your main barrier?</label>
+      <select name="Main_Barrier" required>
+        <option value="" disabled selected>Tap to select...</option>
+        <option value="Pain">Fear of Pain / Needles</option>
+        <option value="Time">Don't have time right now</option>
+        <option value="Privacy">Privacy / Data concerns</option>
+        <option value="Religious">Religious reasons</option>
+        <option value="Not Interested">Just not interested</option>
+      </select>
+
+      <label>2. Did you know it's usually just a blood draw (like plasma)?</label>
+      <div class="switch-container">
+        <label style="flex:1; margin:0;">
+          <input type="radio" name="Knew_Process" value="Yes" required>
+          <div class="toggle-option">YES</div>
+        </label>
+        <label style="flex:1; margin:0;">
+          <input type="radio" name="Knew_Process" value="No">
+          <div class="toggle-option">NO</div>
+        </label>
+      </div>
+
+      <label>3. If it was 100% painless, would you do it?</label>
+      <div class="switch-container">
+        <label style="flex:1; margin:0;">
+          <input type="radio" name="Would_Donate" value="Yes" required>
+          <div class="toggle-option">YES</div>
+        </label>
+        <label style="flex:1; margin:0;">
+          <input type="radio" name="Would_Donate" value="No">
+          <div class="toggle-option">NO</div>
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">SUBMIT INTEL</button>
+    </form>
+  </div>
+
+</body>
+</html>
